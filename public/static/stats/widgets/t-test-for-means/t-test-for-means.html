@@ -11,25 +11,25 @@
 <link rel="stylesheet" href="../../../math/widgets/shared/styles.css" />
 <style>
   :root{
-    --bg: #0f1221;
-    --panel: #171a2b;
-    --card: #1d2140;
-    --ink: #e9ecf5;
-    --muted: #a9b0c7;
-    --accent: #6aa6ff;
-    --accent-2: #9c7bff;
-    --ok: #4fd1a5;
-    --warn: #ffb86b;
-    --err: #ff6b6b;
-    --shadow: 0 10px 30px rgba(0,0,0,.35);
-    --radius: 14px;
+    --bg: var(--hw-page-background);
+    --panel: var(--hw-surface);
+    --card: var(--hw-surface);
+    --ink: var(--hw-brand-black);
+    --muted: var(--hw-secondary-black);
+    --accent: var(--hw-brand-red);
+    --accent-2: var(--hw-secondary-orange);
+    --ok: var(--hw-secondary-green);
+    --warn: var(--hw-secondary-orange);
+    --err: var(--hw-brand-red);
+    --shadow: none;
+    --radius: var(--hw-radius);
   }
   html,body{height:100%}
   body{
     margin:0;
-    background: radial-gradient(1200px 800px at 80% -10%, #283060, transparent 60%), var(--bg);
+    background: var(--bg);
     color: var(--ink);
-    font: 16px/1.5 'Source Sans Pro', -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+    font: 16px/1.5 var(--hw-font-sans);
   }
   .container{max-width:1100px; margin-inline:auto; padding:28px 18px 64px; background:transparent; box-shadow:none;}
   header{display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:18px;}
@@ -39,8 +39,8 @@
     display:grid; grid-template-columns: repeat(2, minmax(260px, 1fr)); gap:16px; margin-top:10px;
   }
   .card{
-    background: linear-gradient(180deg, var(--card), #171a32 120%);
-    border:1px solid rgba(255,255,255,.06);
+    background: var(--card);
+    border:1px solid var(--hw-secondary-black-20);
     border-radius: var(--radius);
     box-shadow: var(--shadow);
     padding:16px;
@@ -49,28 +49,28 @@
   .row{display:flex; gap:10px; align-items:flex-start; flex-wrap:wrap}
   textarea{
     width:100%; min-height:104px; resize:vertical;
-    background:#131733; color:var(--ink); border:1px solid rgba(255,255,255,.1);
-    border-radius:10px; padding:10px 12px; font:inherit;
+    background:var(--hw-surface); color:var(--ink); border:1px solid var(--hw-secondary-black-20);
+    border-radius:var(--hw-radius); padding:10px 12px; font:inherit;
   }
   .btn{
-    appearance: none; border:0; border-radius:10px; padding:10px 14px;
-    background:linear-gradient(180deg, var(--accent), #4d80f7);
-    color:#0b1022; font-weight:700; cursor:pointer; transition:.15s transform, .15s opacity;
+    appearance: none; border:0; border-radius:var(--hw-radius); padding:10px 14px;
+    background:var(--accent);
+    color:var(--hw-surface); font-weight:700; cursor:pointer; transition:.15s transform, .15s opacity;
   }
-  .btn.secondary{background:linear-gradient(180deg, #2b305a, #252a4d); color:var(--ink); border:1px solid rgba(255,255,255,.08)}
-  .btn.ghost{background:transparent; color:var(--ink); border:1px dashed rgba(255,255,255,.18)}
+  .btn.secondary{background:var(--hw-secondary-khaki-20); color:var(--ink); border:1px solid var(--hw-secondary-black-20)}
+  .btn.ghost{background:transparent; color:var(--ink); border:1px dashed var(--hw-secondary-black-20)}
   .btn:disabled{opacity:.5; cursor:not-allowed}
   .btn:hover{transform:translateY(-1px)}
   .pill{
-    display:inline-block; padding:4px 10px; border-radius:999px; font-size:12px; background:#11152d; color:var(--muted); border:1px solid rgba(255,255,255,.08)
+    display:inline-block; padding:4px 10px; border-radius:999px; font-size:12px; background:var(--hw-secondary-khaki-20); color:var(--muted); border:1px solid var(--hw-secondary-black-20)
   }
   .stats{display:flex; gap:14px; flex-wrap:wrap; margin:8px 0 6px}
-  .stat{background:#141938; padding:8px 10px; border-radius:10px; border:1px solid rgba(255,255,255,.06)}
+  .stat{background:var(--hw-secondary-khaki-20); padding:8px 10px; border-radius:var(--hw-radius); border:1px solid var(--hw-secondary-black-20)}
   .stat .k{font-size:14px; color:var(--muted)}
   .stat .v{font-weight:700}
   .grid{display:grid; gap:16px; grid-template-columns: 1.2fr 1fr;}
   .panel{
-    background: var(--panel); border:1px solid rgba(255,255,255,.06);
+    background: var(--panel); border:1px solid var(--hw-secondary-black-20);
     border-radius: var(--radius); padding:16px; box-shadow: var(--shadow);
   }
   .panel h2{margin:0 0 6px 0; font-size:18px}
@@ -80,40 +80,57 @@
   .muted{color:var(--muted)}
   label{font-size:13px; color:var(--muted)}
   input[type=number], input[type=text]{
-    width:100%; background:#131733; color:var(--ink);
-    border:1px solid rgba(255,255,255,.12); border-radius:10px; padding:10px 12px; font:inherit;
+    width:100%; background:var(--hw-surface); color:var(--ink);
+    border:1px solid var(--hw-secondary-black-20); border-radius:var(--hw-radius); padding:10px 12px; font:inherit;
   }
   .form-row-2{display:grid; grid-template-columns:repeat(2, 1fr); gap:12px; align-items:end}
-  .hr{height:1px; background:linear-gradient(90deg, transparent, rgba(255,255,255,.14), transparent); margin:14px 0}
-  canvas{width:100%; height:260px; background:#121633; border:1px solid rgba(255,255,255,.08); border-radius:12px}
+  .hr{height:1px; background:var(--hw-secondary-black-20); margin:14px 0}
+  canvas{width:100%; height:260px; background:var(--hw-surface); border:1px solid var(--hw-secondary-black-20); border-radius:12px}
   .legend{display:flex; align-items:center; gap:10px; flex-wrap:wrap; font-size:12px; color:var(--muted)}
-  .legend .sw{width:12px; height:12px; border-radius:3px; display:inline-block; border:1px solid rgba(255,255,255,.2)}
-  .sw.c{background:#8ec5ff}
-  .sw.t{background:#c7afff}
-  .callout{padding:10px 12px; border-radius:12px; background:#102328; border:1px solid rgba(79,209,165,.35);}
-  .danger{padding:10px 12px; border-radius:12px; background:#2a1318; border:1px solid rgba(255,107,107,.35);}
+  .legend .sw{width:12px; height:12px; border-radius:3px; display:inline-block; border:1px solid var(--hw-secondary-black-20)}
+  .sw.c{background:var(--hw-secondary-blue)}
+  .sw.t{background:var(--hw-secondary-orange)}
+  .callout{padding:10px 12px; border-radius:var(--hw-radius); background:var(--hw-secondary-khaki-20); border:1px solid var(--hw-secondary-green);}
+  .danger{padding:10px 12px; border-radius:var(--hw-radius); background:var(--hw-secondary-khaki-20); border:1px solid var(--hw-brand-red);}
   footer{margin-top:32px; color:var(--muted); font-size:13px}
   .small{font-size:12px}
   .flex{display:flex; gap:10px; align-items:center; flex-wrap:wrap}
-  .badge{background:#10162f; border:1px solid rgba(255,255,255,.08); padding:2px 8px; border-radius:999px; font-size:12px}
+  .badge{background:var(--hw-secondary-khaki-20); border:1px solid var(--hw-secondary-black-20); padding:2px 8px; border-radius:999px; font-size:12px}
   .live{color:var(--ok); font-weight:700}
-  .progress{height:12px; background:#0f1433; border:1px solid rgba(255,255,255,.1); border-radius:999px; overflow:hidden}
+  .progress{height:12px; background:var(--hw-secondary-khaki-20); border:1px solid var(--hw-secondary-black-20); border-radius:999px; overflow:hidden}
   .progress .fill{height:100%; width:0%}
-  .history{background:#101537; border:1px solid rgba(255,255,255,.08); border-radius:10px; padding:8px 10px; max-height:160px; overflow:auto}
+  .history{background:var(--hw-surface); border:1px solid var(--hw-secondary-black-20); border-radius:var(--hw-radius); padding:8px 10px; max-height:160px; overflow:auto}
   .hide-sizes{display:none!important;}
   /* Full-width histogram gets a bit taller */
   #histCanvas{height:320px}
   #meansCanvas{height:130px}
   .inline-stats{display:flex; gap:20px; align-items:baseline; justify-content:center; flex-wrap:wrap; margin:10px 0 6px}
-  .inline-stats .item{background:#141938; padding:10px 14px; border-radius:10px; border:1px solid rgba(255,255,255,.08)}
+  .inline-stats .item{background:var(--hw-secondary-khaki-20); padding:10px 14px; border-radius:var(--hw-radius); border:1px solid var(--hw-secondary-black-20)}
   .inline-stats .k{font-size:12px; color:var(--muted)}
   .inline-stats .v{font-weight:900; font-size:26px}
-  .data-preview{background:#101537; border:1px solid rgba(255,255,255,.12); border-radius:10px; padding:8px 10px; max-height:160px; overflow:auto; margin-top:8px}
+  .data-preview{background:var(--hw-surface); border:1px solid var(--hw-secondary-black-20); border-radius:var(--hw-radius); padding:8px 10px; max-height:160px; overflow:auto; margin-top:8px}
   input[type=number].compact{width:110px}
   .toggle-bar{display:flex; justify-content:center; gap:10px; margin-top:4px; margin-bottom:8px}
   .mini-form{display:flex; justify-content:center; align-items:center; gap:12px; margin:4px 0 12px; font-size:13px}
   .mini-form label{display:inline-flex; align-items:center; gap:6px; cursor:pointer}
   .hidden{display:none!important}
+
+  .btn { min-height: 44px; font-family: inherit; }
+  .btn:hover { background: var(--hw-brand-gold); color: var(--hw-brand-black); }
+  .btn.secondary, .btn.ghost { color: var(--hw-brand-black); }
+  .live { color: var(--hw-brand-black); }
+  header, .mini-form, .toggle-bar { flex-wrap: wrap; }
+  .top-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
+  .grid > *, .top-cards > *, .panel, .card { min-width: 0; }
+  .container { width: 100%; }
+  .panel { border-radius: var(--hw-radius); }
+  @media (max-width: 700px) {
+    .top-cards, .grid, .form-row-2 { grid-template-columns: minmax(0, 1fr); }
+    .container { padding: 12px 8px 32px; }
+    .panel, .card { padding: 12px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .btn { transition: none; } .btn:hover { transform: none; } }
 </style>
 </head>
 <body>
@@ -275,7 +292,7 @@
       </div>
 
       <!-- Most Important -->
-      <div class="panel" style="background:#1c2244">
+      <div class="panel" style="background:var(--hw-secondary-khaki-20)">
         <h2>Most Important: P‑value & Tally</h2>
         <div class="huge mono" id="probHeadline">P‑value = —</div>
         <div class="progress" style="margin:6px 0 8px"><div class="fill" id="probBar"></div></div>
@@ -305,6 +322,9 @@
 </div>
 
 <script>
+const brandStyles = getComputedStyle(document.documentElement);
+const brandColor = name => brandStyles.getPropertyValue(name).trim();
+
 /* =========================== Utilities =========================== */
 const fmt = (x, d=4) => (Number.isFinite(x) ? x.toFixed(d) : "—");
 const mean = arr => arr.length ? arr.reduce((a,b)=>a+b,0)/arr.length : NaN;
@@ -451,7 +471,7 @@ function drawMeansChart(){
   const hasT = treatment.length>0 && Number.isFinite(mT);
 
   if(!hasC && !hasT){
-    ctx.fillStyle = '#9aa3c7';
+    ctx.fillStyle = brandColor('--hw-secondary-black');
     ctx.font = '16px system-ui, sans-serif';
     ctx.fillText('Add data to see means.', 12, 24);
     return;
@@ -471,14 +491,14 @@ function drawMeansChart(){
   const zeroY = yScale(0);
 
   // zero axis
-  ctx.strokeStyle = 'rgba(255,255,255,.18)';
+  ctx.strokeStyle = brandColor('--hw-secondary-black');
   ctx.lineWidth = 1.25;
   ctx.beginPath(); ctx.moveTo(40, zeroY); ctx.lineTo(W-10, zeroY); ctx.stroke();
 
   // bars
   const bars = [];
-  if(hasC) bars.push({label:'Control', value:mC, color:'#8ec5ff'});
-  if(hasT) bars.push({label:'Treatment', value:mT, color:'#c7afff'});
+  if(hasC) bars.push({label:'Control', value:mC, color:brandColor('--hw-secondary-blue')});
+  if(hasT) bars.push({label:'Treatment', value:mT, color:brandColor('--hw-secondary-orange')});
 
   const bw = Math.min(120, Math.max(20, (W-100)/bars.length - 20));
   let x = Math.max(50, (W - (bars.length*bw + (bars.length-1)*40))/2 + 10);
@@ -489,24 +509,24 @@ function drawMeansChart(){
     ctx.fillStyle = b.color;
     roundRect(ctx, x, top, bw, Math.max(2, height), 8); ctx.fill();
 
-    ctx.fillStyle = '#cfd5ea';
+    ctx.fillStyle = brandColor('--hw-secondary-black');
     ctx.font = '14px system-ui, sans-serif';
     ctx.fillText(b.label, x, H-6);
-    ctx.fillStyle = '#fff';
+    ctx.fillStyle = brandColor('--hw-brand-black');
     ctx.font = 'bold 15px ui-monospace, monospace';
     ctx.fillText(fmt(b.value,3), x, top - 6);
     x += bw + 40;
   }
 
   // y ticks
-  ctx.fillStyle = 'rgba(255,255,255,.7)';
+  ctx.fillStyle = brandColor('--hw-secondary-black');
   ctx.font = '13px ui-monospace, monospace';
   const ticks = 5;
   for(let i=0;i<=ticks;i++){
     const v = yMin + (i*(yMax-yMin)/ticks);
     const yy = yScale(v);
     ctx.fillText((Math.round(v*100)/100).toFixed(2), 6, yy+5);
-    ctx.strokeStyle = 'rgba(255,255,255,.06)';
+    ctx.strokeStyle = brandColor('--hw-secondary-black');
     ctx.beginPath(); ctx.moveTo(40, yy); ctx.lineTo(W-10, yy); ctx.stroke();
   }
 }
@@ -525,7 +545,7 @@ function drawHistogram(){
   ctx.clearRect(0,0,W,H);
 
   if(permDiffs.length === 0 || !Number.isFinite(originalDiff)){
-    ctx.fillStyle = '#9aa3c7';
+    ctx.fillStyle = brandColor('--hw-secondary-black');
     ctx.font = '14px system-ui, sans-serif';
     ctx.fillText('Run permutations after pooling to see the randomization distribution.', 12, 24);
     return;
@@ -596,8 +616,8 @@ function drawHistogram(){
     // Draw simple bars to avoid aliasing artifacts when extremely dense
     const barPad = Math.min(4, Math.max(1, binW * 0.15));
     const barW = Math.max(2, binW - barPad);
-    ctx.fillStyle = '#7bb0ff';
-    ctx.strokeStyle = 'rgba(255,255,255,.4)';
+    ctx.fillStyle = brandColor('--hw-secondary-blue');
+    ctx.strokeStyle = brandColor('--hw-secondary-black');
     for (let i = 0; i < binCount; i++) {
       const c = bins[i];
       if (c === 0) continue;
@@ -610,8 +630,8 @@ function drawHistogram(){
       // ctx.stroke();
     }
   } else {
-    ctx.fillStyle = '#7bb0ff';
-    ctx.strokeStyle = 'rgba(255,255,255,.5)';
+    ctx.fillStyle = brandColor('--hw-secondary-blue');
+    ctx.strokeStyle = brandColor('--hw-secondary-black');
     const useStroke = dotR >= 2; // avoid thick-looking lines when dots are tiny
     for(let i=0;i<binCount;i++){
       const c = bins[i];
@@ -630,18 +650,18 @@ function drawHistogram(){
   }
 
   // zero line (dashed) overlaid on top of dots
-  ctx.strokeStyle = 'rgba(255,255,255,.35)';
+  ctx.strokeStyle = brandColor('--hw-secondary-black');
   ctx.setLineDash([6,4]);
   ctx.beginPath(); ctx.moveTo(xScale(0), 10); ctx.lineTo(xScale(0), H-20); ctx.stroke();
   ctx.setLineDash([]);
 
   // original diff line
-  ctx.strokeStyle = '#4fd1a5';
+  ctx.strokeStyle = brandColor('--hw-brand-red');
   ctx.lineWidth = 2.25;
   ctx.beginPath(); ctx.moveTo(xScale(originalDiff), 8); ctx.lineTo(xScale(originalDiff), H-18); ctx.stroke();
 
   // axis labels
-  ctx.fillStyle = 'rgba(255,255,255,.85)';
+  ctx.fillStyle = brandColor('--hw-secondary-black');
   ctx.font = '13px ui-monospace, monospace';
   ctx.textAlign = 'center';
   for(let i=0;i<=6;i++){
@@ -815,8 +835,8 @@ function updatePermutationUI(){
     // progress bar visual encodes p-value (green good / orange-red otherwise)
     probBar.style.width = Math.round(Math.max(0, Math.min(1, pValue))*100) + '%';
     probBar.style.background = pValue < 0.05
-      ? 'linear-gradient(90deg, #2fd29a, #7be3bc)'
-      : 'linear-gradient(90deg, #ff6b6b, #ffb86b)';
+      ? brandColor('--hw-secondary-green')
+      : brandColor('--hw-secondary-orange');
 
     const significant = pValue < 0.05;
     sigStatus.textContent = significant ? 'Significant (p < 0.05)' : 'Not significant (p ≥ 0.05)';
@@ -830,7 +850,7 @@ function updatePermutationUI(){
     probHeadline.textContent = 'P‑value = —';
     pvalueHeadline.textContent = '—';
     probBar.style.width = '0%';
-    probBar.style.background = 'linear-gradient(90deg, #2fd29a, #7be3bc)';
+    probBar.style.background = brandColor('--hw-secondary-green');
     sigStatus.textContent = 'Not computed';
     sigStatus.style.color = 'var(--muted)';
   }

@@ -8,6 +8,14 @@ export default function Chem() {
 
         <h2 className="h5 eyebrow" style={{ marginTop: '2rem' }}>Interactive Tools</h2>
         <div className="widgets-grid">
+          <Link className="widget-card" to="/chem/ideal-gas-law">
+            <div className="title-row">
+              <h3>Ideal Gas Law Explorer</h3>
+            </div>
+            <p>Move a piston, heat or cool a gas, and add or remove particles. Choose two fixed variables and see PV = nRT in action.</p>
+            <span className="button">Open</span>
+          </Link>
+
           <Link className="widget-card" to="/chem/crystallization">
             <div className="title-row">
               <h3>Crystallization Explorer</h3>

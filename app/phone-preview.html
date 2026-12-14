@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Phone Preview · Harvard-Westlake</title>
+    <link rel="stylesheet" href="/static/shared/hw-brand.css" />
+    <style>
+      body { margin: 0; background: var(--hw-page-background); color: var(--hw-brand-black); font: 16px/1.5 var(--hw-font-sans); }
+      header { padding: 16px 24px; background: var(--hw-surface); border-bottom: 1px solid var(--hw-secondary-black-20); }
+      .toolbar { max-width: 960px; margin: auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+      h1 { font-size: 24px; line-height: 1.2; margin: 0; font-weight: 900; }
+      .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+      select, a { min-height: 44px; font: inherit; }
+      select { padding: 6px 10px; background: var(--hw-surface); border: 1px solid var(--hw-secondary-black); color: inherit; }
+      a { display: inline-flex; align-items: center; color: var(--hw-brand-red); text-underline-offset: 3px; }
+      main { padding: 16px; }
+      .note { text-align: center; margin: 0 0 12px; color: var(--hw-secondary-black); }
+      .frame-space { margin: auto; width: calc(var(--width) * var(--scale)); height: calc(var(--height) * var(--scale)); }
+      iframe { display: block; width: var(--width); height: var(--height); transform: scale(var(--scale)); transform-origin: top left; border: 0; outline: 1px solid var(--hw-secondary-black); background: var(--hw-surface); }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="toolbar">
+        <h1>Phone preview</h1>
+        <div class="controls">
+          <label for="size">Screen size</label>
+          <select id="size">
+            <option value="320,568">Small · 320 × 568</option>
+            <option value="390,844" selected>Standard · 390 × 844</option>
+            <option value="430,932">Large · 430 × 932</option>
+          </select>
+          <a href="/chem/ideal-gas-law" target="_blank" rel="noopener">Open full page</a>
+        </div>
+      </div>
+    </header>
+    <main>
+      <p class="note">Scroll and use the explorer inside the phone view.</p>
+      <div class="frame-space">
+        <iframe title="Ideal Gas Law Explorer at phone size" src="/chem/ideal-gas-law"></iframe>
+      </div>
+    </main>
+    <script>
+      const sizes = document.getElementById('size')
+      const frame = document.querySelector('.frame-space')
+      function resize() {
+        const [width, height] = sizes.value.split(',').map(Number)
+        const top = frame.getBoundingClientRect().top + window.scrollY
+        const scale = Math.min(1, (window.innerWidth - 32) / width, Math.max(200, window.innerHeight - top - 16) / height)
+        frame.style.setProperty('--width', width + 'px')
+        frame.style.setProperty('--height', height + 'px')
+        frame.style.setProperty('--scale', scale)
+      }
+      sizes.addEventListener('change', resize)
+      window.addEventListener('resize', resize)
+      document.fonts.ready.then(resize)
+      resize()
+    </script>
+  </body>
+</html>

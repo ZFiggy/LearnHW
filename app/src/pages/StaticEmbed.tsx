@@ -22,7 +22,7 @@ export default function StaticEmbed({ title, src }: StaticEmbedProps) {
           <a className="btn" href={src} target="_blank" rel="noreferrer">Open in new tab</a>
         </div>
 
-        <section className="panel" style={{ marginTop: '1rem' }}>
+        <section className="panel static-embed" style={{ marginTop: '1rem' }}>
           <iframe
             title={title}
             src={src}
@@ -30,7 +30,7 @@ export default function StaticEmbed({ title, src }: StaticEmbedProps) {
               width: '100%',
               height: '75vh',
               border: '1px solid var(--hw-border)',
-              borderRadius: 12,
+              borderRadius: 'var(--hw-radius)',
               background: 'white'
             }}
           />

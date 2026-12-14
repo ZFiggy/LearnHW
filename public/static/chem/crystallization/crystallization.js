@@ -486,7 +486,7 @@
     const done = (freeCount === 0 && clusters.length === 1);
     statsEl.innerHTML =
       `particles: <b>${freeCount}</b> &nbsp;` +
-      `clusters: <b>${clusters.length}</b> (<span style="color:${COLOR[phase]}">${phase}</span>: ${phaseClusters}) &nbsp;` +
+      `clusters: <b>${clusters.length}</b> (<span>${phase}</span>: ${phaseClusters}) &nbsp;` +
       `nodes: <b>${totalNodes}</b>`;
     ctx.clearRect(0,0,canvas.clientWidth, canvas.clientHeight);
     const aspect = (phase === 'rect') ? SETTINGS.rectAspect : 1;
@@ -494,8 +494,8 @@
     for (const p of particles) p.draw(ctx);
     for (const c of clusters) c.draw(ctx);
     const goal = document.getElementById('goalPill');
-    goal.style.borderColor = done ? 'var(--ok)' : '#2a355f';
-    goal.style.color = done ? 'var(--ok)' : 'var(--fg)';
+    goal.style.borderColor = done ? 'var(--ok)' : 'var(--hw-secondary-black-20)';
+    goal.style.color = 'var(--fg)';
     goal.textContent = done ? 'Complete: single crystal' : 'Goal: single crystal across canvas';
     if (!paused) requestAnimationFrame(step);
   }
@@ -526,7 +526,7 @@
         ctx.lineTo(W, y+W*Math.tan(Math.PI/6));
       }
     }
-    ctx.strokeStyle = '#7dd3fc';
+    ctx.strokeStyle = getComputedStyle(document.documentElement).getPropertyValue('--hw-secondary-blue').trim();
     ctx.lineWidth = 1;
     ctx.stroke();
     ctx.restore();

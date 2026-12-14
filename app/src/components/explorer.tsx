@@ -236,7 +236,7 @@ export function ReflectToggle({ id, axis, pressed, onToggle }: ReflectToggleProp
 export function EquationStrip({ rows, dense = false }: { rows: string[][]; dense?: boolean }) {
   const columns = rows[0]?.length ?? 0
   return (
-    <div className={`xp-equation-strip${dense ? ' xp-equation-strip--dense' : ''}`} style={{ gridTemplateColumns: `repeat(${columns}, auto)` }}>
+    <div className={`xp-equation-strip${dense ? ' xp-equation-strip--dense' : ''}`} role="region" aria-label="Equation forms" tabIndex={0} style={{ gridTemplateColumns: `repeat(${columns}, auto)` }}>
       {rows.map((tokens, r) =>
         tokens.map((tex, c) => (
           <span key={`${r}-${c}`} className={`xp-equation-strip__cell${r < rows.length - 1 ? ' xp-equation-strip__cell--general' : ''}`}>

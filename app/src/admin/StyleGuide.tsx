@@ -86,6 +86,13 @@ export default function StyleGuide() {
           <p className="muted">
             Approved brand palette only. Primary colors stay solid; every secondary color ships in 100%, 50%, and 20% opacity tokens.
           </p>
+          <p className="muted">
+            Use solid secondary black for supporting text; opacity variants are for surfaces and borders.
+            Panels and controls use square corner tokens. Dark diagram canvases may use black with
+            approved secondary colors to distinguish objects, links, and particles; labels and legends
+            must explain those colors. Code and measurement displays may use monospace.
+            Standalone lessons share these foundations through <code>/static/shared/hw-brand.css</code>.
+          </p>
           <div className="stack-md" style={{ marginTop: '1rem' }}>
             <div>
               <h3 className="h6">Primary</h3>
@@ -271,7 +278,7 @@ export default function StyleGuide() {
               </div>
             </div>
 
-            <div className="grid grid-2 gap-sm col-span-2">
+            <div className="grid grid-2 gap-sm col-span-full">
               <button className="btn">Submit</button>
               <button className="btn btn--outline" type="button">Cancel</button>
             </div>
@@ -281,30 +288,32 @@ export default function StyleGuide() {
         {/* Tables */}
         <section className="panel">
           <h2 className="h5 eyebrow">Tables</h2>
-          <table className="table table--sm">
-            <thead>
-              <tr>
-                <th>Component</th><th>Example</th><th>Notes</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>Button</td>
-                <td><button className="btn btn--sm">Click</button></td>
-                <td className="muted">Primary button</td>
-              </tr>
-              <tr>
-                <td>Badge</td>
-                <td><span className="badge badge--accent">New</span></td>
-                <td className="muted">Accent badge</td>
-              </tr>
-              <tr>
-                <td>Input</td>
-                <td><input className="input" placeholder="Text" /></td>
-                <td className="muted">Default input</td>
-              </tr>
-            </tbody>
-          </table>
+          <div className="table-scroll" role="region" aria-label="Style guide table" tabIndex={0}>
+            <table className="table table--sm">
+              <thead>
+                <tr>
+                  <th>Component</th><th>Example</th><th>Notes</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Button</td>
+                  <td><button className="btn btn--sm">Click</button></td>
+                  <td className="muted">Primary button</td>
+                </tr>
+                <tr>
+                  <td>Badge</td>
+                  <td><span className="badge badge--accent">New</span></td>
+                  <td className="muted">Accent badge</td>
+                </tr>
+                <tr>
+                  <td>Input</td>
+                  <td><input className="input" placeholder="Text" /></td>
+                  <td className="muted">Default input</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </section>
 
         {/* Code Blocks */}
@@ -1011,28 +1020,30 @@ export default function StyleGuide() {
           </div>
 
           <h3 className="h6" style={{ marginTop: '1.25rem' }}>Component API</h3>
-          <table className="table table--sm">
-            <thead>
-              <tr><th>Component</th><th>Role</th><th>Key props</th></tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><code>WidgetShell</code></td>
-                <td>Two- or three-column grid layout. Renders <code>.widget-shell--two-col</code> (no <code>info</code>) or <code>.widget-shell--three-col</code>.</td>
-                <td className="muted"><code>controls</code> (left), <code>children</code> (center), <code>info?</code> (right), <code>className?</code></td>
-              </tr>
-              <tr>
-                <td><code>OperationField</code></td>
-                <td>Labeled row: label above, input(s) + action button in a flex row. Accepts any input(s) as children.</td>
-                <td className="muted"><code>htmlFor</code>, <code>label</code>, <code>buttonLabel</code>, <code>onAction</code>, <code>disabled?</code>, <code>hint?</code></td>
-              </tr>
-              <tr>
-                <td><code>MetricsDisplay</code></td>
-                <td>Compact stat grid. Uses <code>.metrics-grid</code>; pass <code>className</code> to override column count.</td>
-                <td className="muted"><code>metrics: &#123; label, value, note? &#125;[]</code>, <code>className?</code></td>
-              </tr>
-            </tbody>
-          </table>
+          <div className="table-scroll" role="region" aria-label="Style guide table" tabIndex={0}>
+            <table className="table table--sm">
+              <thead>
+                <tr><th>Component</th><th>Role</th><th>Key props</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>WidgetShell</code></td>
+                  <td>Two- or three-column grid layout. Renders <code>.widget-shell--two-col</code> (no <code>info</code>) or <code>.widget-shell--three-col</code>.</td>
+                  <td className="muted"><code>controls</code> (left), <code>children</code> (center), <code>info?</code> (right), <code>className?</code></td>
+                </tr>
+                <tr>
+                  <td><code>OperationField</code></td>
+                  <td>Labeled row: label above, input(s) + action button in a flex row. Accepts any input(s) as children.</td>
+                  <td className="muted"><code>htmlFor</code>, <code>label</code>, <code>buttonLabel</code>, <code>onAction</code>, <code>disabled?</code>, <code>hint?</code></td>
+                </tr>
+                <tr>
+                  <td><code>MetricsDisplay</code></td>
+                  <td>Compact stat grid. Uses <code>.metrics-grid</code>; pass <code>className</code> to override column count.</td>
+                  <td className="muted"><code>metrics: &#123; label, value, note? &#125;[]</code>, <code>className?</code></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
 
           <h3 className="h6" style={{ marginTop: '1.25rem' }}>Layout classes</h3>
           <div className="stack-sm" style={{ fontSize: '.9rem' }}>
@@ -1097,33 +1108,35 @@ export default function StyleGuide() {
           </div>
 
           <h3 className="h6" style={{ marginTop: '1.25rem' }}>Component API</h3>
-          <table className="table table--sm">
-            <thead>
-              <tr><th>Component</th><th>Role</th><th>Key props</th></tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><code>OverviewPage</code></td>
-                <td>Shell — title, eyebrow, intro paragraph, optional back button.</td>
-                <td className="muted"><code>title</code>, <code>eyebrow</code>, <code>blurb</code>, <code>backTo</code>, <code>backLabel</code></td>
-              </tr>
-              <tr>
-                <td><code>OverviewGroup</code></td>
-                <td>Visually bands related sections together with a labeled accent bar.</td>
-                <td className="muted"><code>label</code>, <code>accent</code>: <code>gray</code> | <code>red</code> | <code>gold</code> | <code>black</code></td>
-              </tr>
-              <tr>
-                <td><code>OverviewSection</code></td>
-                <td>One two-column section: copy left, hero right, faded watermark behind.</td>
-                <td className="muted"><code>eyebrow</code>, <code>title</code>, <code>blurb</code>, <code>takeaways</code>, <code>links</code>, <code>hero</code>, <code>watermark</code>, <code>accent</code></td>
-              </tr>
-              <tr>
-                <td><code>OverviewConnector</code></td>
-                <td>Drop between sections where the narrative genuinely chains (not between siblings).</td>
-                <td className="muted"><code>accent</code> to tint the arrow</td>
-              </tr>
-            </tbody>
-          </table>
+          <div className="table-scroll" role="region" aria-label="Style guide table" tabIndex={0}>
+            <table className="table table--sm">
+              <thead>
+                <tr><th>Component</th><th>Role</th><th>Key props</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>OverviewPage</code></td>
+                  <td>Shell — title, eyebrow, intro paragraph, optional back button.</td>
+                  <td className="muted"><code>title</code>, <code>eyebrow</code>, <code>blurb</code>, <code>backTo</code>, <code>backLabel</code></td>
+                </tr>
+                <tr>
+                  <td><code>OverviewGroup</code></td>
+                  <td>Visually bands related sections together with a labeled accent bar.</td>
+                  <td className="muted"><code>label</code>, <code>accent</code>: <code>gray</code> | <code>red</code> | <code>gold</code> | <code>black</code></td>
+                </tr>
+                <tr>
+                  <td><code>OverviewSection</code></td>
+                  <td>One two-column section: copy left, hero right, faded watermark behind.</td>
+                  <td className="muted"><code>eyebrow</code>, <code>title</code>, <code>blurb</code>, <code>takeaways</code>, <code>links</code>, <code>hero</code>, <code>watermark</code>, <code>accent</code></td>
+                </tr>
+                <tr>
+                  <td><code>OverviewConnector</code></td>
+                  <td>Drop between sections where the narrative genuinely chains (not between siblings).</td>
+                  <td className="muted"><code>accent</code> to tint the arrow</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
 
           <h3 className="h6" style={{ marginTop: '1.25rem' }}>Routing convention</h3>
           <p className="muted" style={{ marginTop: 0 }}>

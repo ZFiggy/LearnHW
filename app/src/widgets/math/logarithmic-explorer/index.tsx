@@ -440,7 +440,7 @@ export default function LogarithmicExplorer() {
                           <InfoRow label="Key point"><Tex tex={undefinedBase ? UNDEFINED : `(1,\\ 0) \\to ${pointTex(P)}`} /></InfoRow>
                           <InfoRow label="Second point"><Tex tex={undefinedBase ? UNDEFINED : `(${formatNumber(b)},\\ 1) \\to ${pointTex(Q)}`} /></InfoRow>
                           <InfoRow label="x-intercept"><Tex tex={xInt === null ? UNDEFINED : pointTex(xInt)} /></InfoRow>
-                          <InfoRow label="y-intercept"><Tex tex={undefinedBase ? UNDEFINED : yInt === null ? '\\text{none (0 is not in the domain)}' : pointTex(yInt)} /></InfoRow>
+                          <InfoRow label="y-intercept">{undefinedBase ? <Tex tex={UNDEFINED} /> : yInt === null ? 'none (0 is not in the domain)' : <Tex tex={pointTex(yInt)} />}</InfoRow>
                         </InfoSection>
                         <InfoSection title="Features">
                           <InfoRow label="Domain"><Tex tex={domainTex(domain(params))} /></InfoRow>

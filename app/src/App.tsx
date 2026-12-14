@@ -45,6 +45,7 @@ const IndexTreeVisualizer = lazy(() => import('./pages/IndexTreeVisualizer.tsx')
 const ObjectsStaticVisualizer = lazy(() => import('./pages/ObjectsStaticVisualizer.tsx'))
 const FileSystemTreeExplorer = lazy(() => import('./widgets/code/file-system-tree/index.tsx'))
 const BinarySearchTreeExplorer = lazy(() => import('./widgets/code/binary-search-tree/index.tsx'))
+const IdealGasLawExplorer = lazy(() => import('./widgets/chem/ideal-gas-law/index.tsx'))
 const Cryptography = lazy(() => import('./pages/overviews/Cryptography.tsx'))
 
 function DeckLoading() {
@@ -101,10 +102,10 @@ function TopNav() {
   const parentLabel = parentPath ? (PAGE_NAMES[parentPath] ?? 'Back') : null
 
   return (
-    <header className="hw-topnav">
-      <div className="container container--wide hw-topnav__inner" style={{ display: 'grid', gridTemplateColumns: '1fr auto 1fr', alignItems: 'center' }}>
+    <header className={`hw-topnav${pathname === '/chem/ideal-gas-law' ? ' hw-topnav--gas' : ''}`}>
+      <div className="container container--wide hw-topnav__inner">
         <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-          <NavLink to="/" end className={({ isActive }) => `hw-nav__link${isActive ? ' active' : ''}`} style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+          <NavLink to="/" end aria-label="Home" className={({ isActive }) => `hw-nav__link${isActive ? ' active' : ''}`} style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
             <HomeIcon />
           </NavLink>
           {parentLabel && (
@@ -169,6 +170,7 @@ export default function App() {
         <Route path="stats/:widget" element={<WidgetRoute widgets={STATS_WIDGETS} backTo="/stats" />} />
         <Route path="chem" element={<Chem />} />
         <Route path="chem/overview" element={<Navigate to="/#subject-chem" replace />} />
+        <Route path="chem/ideal-gas-law" element={lazyRoute(<IdealGasLawExplorer />)} />
         <Route path="chem/crystallization" element={<StaticEmbed title="Crystallization Explorer" src="/static/chem/crystallization/crystallization.html" />} />
         <Route path="econ" element={<Econ />} />
         <Route path="econ/overview" element={<Navigate to="/#subject-econ" replace />} />
@@ -191,7 +193,7 @@ export default function App() {
         <Route path="teaching-resources/lessons/computer-science/:widget" element={<WidgetRoute widgets={HTCS_LESSON_WIDGETS} backTo="/teaching-resources/lessons/computer-science" />} />
         <Route path="*" element={<Home />} />
       </Routes>
-      {!hideChrome ? (
+      {!hideChrome && pathname !== '/chem/ideal-gas-law' ? (
         <footer className="hw-footer">
           <div className="container container--wide">
             <div className="muted">© Harvard‑Westlake · Demo UI</div>

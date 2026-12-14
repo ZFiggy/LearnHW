@@ -1,0 +1,30 @@
+/* Standalone lessons use the same palette and type as app/src/index.css. */
+@import url('https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;500;600;700;900&display=swap');
+
+:root {
+  --hw-brand-black: #000000;
+  --hw-brand-red: #DA0016;
+  --hw-brand-gold: #EDA300;
+  --hw-secondary-blue: #539ADC;
+  --hw-secondary-black: #4D4D4D;
+  --hw-secondary-khaki: #BFC299;
+  --hw-secondary-orange: #FA7300;
+  --hw-secondary-green: #9CCA00;
+  --hw-secondary-blue-20: rgb(83 154 220 / 20%);
+  --hw-brand-red-20: rgb(218 0 22 / 20%);
+  --hw-secondary-green-20: rgb(156 202 0 / 20%);
+  --hw-secondary-orange-20: rgb(250 115 0 / 20%);
+  --hw-secondary-khaki-20: rgb(191 194 153 / 20%);
+  --hw-secondary-black-20: rgb(77 77 77 / 20%);
+  --hw-surface: #ffffff;
+  --hw-page-background: #f2f0ec;
+  --hw-font-sans: 'Source Sans 3', 'Source Sans Pro', Arial, sans-serif;
+  --hw-radius: 0;
+  --hw-radius-sm: 0;
+  --hw-radius-xs: 0;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+:focus-visible { outline: 2px solid var(--hw-brand-red); outline-offset: 3px; }
+::selection { background: var(--hw-secondary-khaki); color: var(--hw-brand-black); }
+input, textarea { caret-color: var(--hw-brand-red); }
