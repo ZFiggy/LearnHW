@@ -4797,16 +4797,17 @@ code:not(pre code) {
 .gas-apparatus { display: grid; grid-template-columns: 230px minmax(260px, 1fr) 230px; gap: 1rem; padding: 1.1rem 1.25rem .4rem; align-items: center; }
 .gas-left-controls, .gas-right-controls { display: grid; gap: 1rem; align-content: center; }
 .gas-variable { padding: .85rem; border: 1px solid var(--hw-border); border-radius: var(--hw-radius-sm); background: var(--hw-surface); min-width: 0; }
-.gas-variable--active { border-left: 4px solid var(--hw-brand-red); }
+.gas-variable--active { border-color: var(--hw-brand-red); }
 .gas-variable-top { gap: .15rem; flex-wrap: wrap; }
 .gas-variable-label { display: inline-flex; align-items: center; gap: .35rem; font: inherit; font-size: .9rem; color: var(--hw-brand-black); border: 0; background: transparent; padding: 0; min-height: 44px; cursor: pointer; }
 .gas-symbol { font-size: 1.15rem; font-weight: var(--hw-font-weight-bold); }
 .gas-help-mark { display: inline-flex; align-items: center; justify-content: center; width: 17px; height: 17px; border: 1px solid var(--hw-secondary-black-50); border-radius: 50%; color: var(--hw-secondary-black); font-size: .75rem; }
-.gas-page .gas-lock { display: inline-flex; align-items: center; gap: .25rem; padding: .3rem .45rem; font-size: .8rem; min-height: 44px; }
-.gas-page .gas-lock--fixed { color: var(--hw-brand-black); background: var(--hw-secondary-khaki-20); }
+.gas-variable-state { display: flex; align-items: center; justify-content: space-between; gap: .4rem; }
+.gas-page .gas-lock { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: .25rem .35rem; border: 0; background: transparent; color: var(--hw-brand-red); font: inherit; font-size: .8rem; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.gas-page .gas-lock:hover { background: var(--hw-secondary-khaki-20); }
 .gas-reading { display: flex; align-items: baseline; gap: .4rem; font-size: 1.9rem; line-height: 1.2; font-weight: var(--hw-font-weight-semib); font-variant-numeric: tabular-nums; }
 .gas-reading span { font-size: 1rem; color: var(--hw-secondary-black); font-weight: var(--hw-font-weight-reg); }
-.gas-variable-status { margin: .35rem 0; font-size: .8rem; color: var(--hw-secondary-black); }
+.gas-variable-status { display: inline-flex; align-items: center; gap: .3rem; margin: .35rem 0; font-size: .8rem; color: var(--hw-secondary-black); }
 .gas-variable--active .gas-variable-status { color: var(--hw-brand-red); font-weight: var(--hw-font-weight-semib); }
 .gas-action-pair { display: flex; gap: .4rem; margin-top: .65rem; }
 .gas-page .gas-action-pair .btn { flex: 1; min-width: 0; padding: .4rem .3rem; font-size: .85rem; min-height: 44px; }
@@ -4997,3 +4998,11 @@ code:not(pre code) {
 }
 @media (min-width: 1100px) { .gas-page .gas-variable-top { flex-wrap: nowrap; } }
 .gas-page .gas-lock { white-space: nowrap; flex-shrink: 0; }
+
+/* Piston identification stays beside the apparatus and follows the moving handle. */
+.gas-piston-leader { stroke: var(--hw-secondary-black); stroke-width: 1; }
+.gas-piston-help { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; min-height: 44px; padding: .25rem .5rem; border: 0; background: transparent; color: var(--hw-brand-black); font: inherit; font-size: .9rem; cursor: pointer; }
+.gas-piston-help:hover { background: var(--hw-secondary-khaki-20); }
+
+.gas-chamber-help { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 0 .25rem; }
+.gas-chamber-help .btn { min-height: 44px; }

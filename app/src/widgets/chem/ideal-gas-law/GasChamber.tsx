@@ -13,7 +13,7 @@ interface Props {
   effect: { kind: 'heat' | 'cool' | 'add' | 'remove'; at: number } | null
   range: { min: number; max: number }
   onVolume: (value: number) => void
-  onExplain: (key: 'particles' | 'V' | 'P', anchor: HTMLElement | SVGElement) => void
+  onExplain: (key: 'particles' | 'piston' | 'V' | 'P', anchor: HTMLElement | SVGElement) => void
 }
 const floor = 318
 const heightPerLiter = 46
@@ -108,10 +108,6 @@ export default function GasChamber({ values, volumeFixed, volumeInput, paused, m
           const y = top + 7 + bounce(p.y + time * p.vy) * Math.max(1, floor - top - 13)
           context.beginPath(); context.arc(x, y, 3.8, 0, Math.PI * 2)
           context.fillStyle = blue; context.fill()
-          if (canAnimate && (x < 140 || x > 340 || y > floor - 10)) {
-            context.beginPath(); context.arc(x, y, 6, 0, Math.PI * 2)
-            context.strokeStyle = orange; context.stroke()
-          }
         }
         if (active && action && (action.kind === 'add' || action.kind === 'remove')) {
           const adding = action.kind === 'add'
@@ -185,6 +181,8 @@ export default function GasChamber({ values, volumeFixed, volumeInput, paused, m
         <g ref={piston} transform={`translate(0 ${pistonY(initialVisual.current.V) - pistonThickness})`}>
           <rect x="132" y="0" width="216" height={pistonThickness} rx="3" className={`gas-piston ${volumeFixed ? 'gas-piston--fixed' : ''}`} />
           <path d="M240 0 V-45 M214 -45 H266" className="gas-piston-rod" />
+          <path d="M268 -43 H279" className="gas-piston-leader" />
+          <text x="284" y="-38" className="gas-instrument-label">Piston</text>
           {volumeFixed && <g className="gas-clamps"><path d="M120 -4 H139 V17 H120 M360 -4 H341 V17 H360" /></g>}
         </g>
         {volumeInput && <rect x="130" y={pistonY(values.V) - pistonThickness / 2 - 22} width="220" height="44" className="gas-piston-hit" role="slider" tabIndex={0} aria-label="Piston volume" aria-valuemin={range.min} aria-valuemax={range.max} aria-valuenow={values.V} aria-valuetext={reading(values, 'V')} aria-orientation="vertical"
@@ -203,7 +201,10 @@ export default function GasChamber({ values, volumeFixed, volumeInput, paused, m
       </svg>
       <div className="gas-chamber-actions">
         <span className="gas-piston-label">{modelLimit ? '0 K · model limit' : volumeFixed ? 'Volume fixed · piston locked' : volumeInput ? 'Drag piston up or down' : 'Piston responds automatically'}</span>
-        <button className="btn btn--ghost" type="button" onClick={event => onExplain('particles', event.currentTarget)}>Why do particles move? ⓘ</button>
+        <div className="gas-chamber-help">
+          <button className="gas-piston-help" type="button" onClick={event => onExplain('piston', event.currentTarget)}>Piston = movable lid <span className="gas-help-mark" aria-hidden="true">?</span></button>
+          <button className="btn btn--ghost" type="button" onClick={event => onExplain('particles', event.currentTarget)}>Why do particles move? ⓘ</button>
+        </div>
       </div>
     </div>
   )

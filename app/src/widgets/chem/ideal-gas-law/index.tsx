@@ -9,13 +9,14 @@ import { changeInput, chooseInput, DETAILS, exchangeLock, formatNumber, initialS
 
 import { displayNumber, displayReading as reading, observation, preciseNumber } from './presentation'
 
-type Topic = Variable | 'particles' | 'relationship' | 'R' | 'zero' | 'graph' | 'exact'
+type Topic = Variable | 'piston' | 'particles' | 'relationship' | 'R' | 'zero' | 'graph' | 'exact'
 type Popup = { anchor: Element; topic: Topic } | { anchor: Element; lock: Variable; inputAfter?: Variable }
 const explanations: Record<Topic, { title: string; text: string }> = {
   zero: { title: '0 K · Model limit', text: 'Absolute zero is a boundary of this model, not an achievable gas state. The classical particle illustration stops here; this does not assert that real quantum particles have no motion.' },
   graph: { title: 'See the relationship', text: '' },
   exact: { title: 'Set an exact value', text: '' },
   P: { title: 'Why does pressure change?', text: 'Gas particles push on the container by striking its walls. With temperature and amount fixed, squeezing the gas into half the space doubles the pressure. Pressure is calculated from the equation, or held constant when you lock it.' },
+  piston: { title: 'What is the piston?', text: 'The piston is the dark, movable lid above the gas, attached to the handle. It slides up and down inside the chamber. Moving it down squeezes the gas into less space; moving it up gives the gas more space. When volume is held fixed, the red clamps keep the piston in place. When volume responds automatically, the piston moves as the gas expands or contracts.' },
   V: { title: 'Space for the gas', text: 'Volume is the space the gas can occupy. Drag the piston up to give it more space or down to compress it. A locked piston keeps that space fixed. When volume responds to another change, the piston moves automatically.' },
   T: { title: 'Heat, cool, and particle motion', text: 'Heating makes particles move faster on average; cooling slows them down. In a fixed container, hotter gas pushes harder on the walls. With pressure fixed instead, the piston can move to give the gas more space. Which values stay fixed determines what changes.' },
   n: { title: 'How much gas is inside?', text: 'Moles measure the amount of gas. Adding gas adds particles; removing gas takes particles out. Each dot here represents a large group of particles. Adding gas can raise pressure or expand the gas, depending on what you hold fixed.' },
@@ -101,12 +102,14 @@ export default function IdealGasLawExplorer() {
       <section className={`gas-variable gas-variable--${key}${active ? ' gas-variable--active' : ''}`} aria-label={`${detail.name} apparatus controls`}>
         <div className="gas-variable-top">
           <button type="button" className="gas-variable-label" onClick={event => explain(key, event.currentTarget)} aria-label={`Explain ${detail.name.toLowerCase()}`}><span className="gas-symbol">{key}</span><span>{key === 'n' ? 'Gas amount' : detail.name}</span><span className="gas-help-mark" aria-hidden="true">?</span></button>
-          <button type="button" className={`btn btn--ghost gas-lock${fixed ? ' gas-lock--fixed' : ''}`} aria-label={`${fixed ? 'Unlock' : 'Lock'} ${detail.name.toLowerCase()}`} aria-pressed={fixed} onClick={event => setPopup({ anchor: event.currentTarget, lock: key })}>
-            {fixed && <IconLock size={18} />}<span>{fixed ? 'Edit locks' : 'Hold fixed'}</span>
+        </div>
+        <div className="gas-variable-state">
+          <output className="gas-reading" aria-label={`${detail.name} reading`}>{Number.isFinite(displayValues[key]) ? displayNumber(displayValues[key], key) : 'No finite value'}<span>{detail.unit}</span></output>
+          <button type="button" className="gas-lock" aria-label={`${fixed ? 'Unlock' : 'Lock'} ${detail.name.toLowerCase()}`} aria-pressed={fixed} onClick={event => setPopup({ anchor: event.currentTarget, lock: key })}>
+            {fixed ? 'Change' : 'Hold fixed'}
           </button>
         </div>
-        <output className="gas-reading" aria-label={`${detail.name} reading`}>{Number.isFinite(displayValues[key]) ? displayNumber(displayValues[key], key) : 'No finite value'}<span>{detail.unit}</span></output>
-        <div className="gas-variable-status">{status}</div>
+        <div className="gas-variable-status">{fixed && <IconLock size={14} />}{status}</div>
         {active && !absoluteZero && key === 'V' && <div className="gas-volume-controls">
           <label className="sr-only" htmlFor="gas-volume">Volume in liters</label>
           <input id="gas-volume" type="range" min={range.min} max={range.max} step="any" value={state.values.V} onChange={event => apply(Number(event.target.value))} aria-valuetext={reading(state.values, 'V')} />
@@ -133,7 +136,7 @@ export default function IdealGasLawExplorer() {
         <section className="panel gas-lab" aria-label="Interactive ideal gas apparatus">
           <div className="gas-equation-strip">
             <div className="gas-equation-group"><div className="gas-equation" aria-label="P V equals n R T">{(['P', 'V', '=', 'n', 'R', 'T'] as const).map((term, i) => term === '=' ? <span key={i}>=</span> : <button key={term} type="button" className={`gas-equation-term gas-term--${term}`} onClick={event => explain(term, event.currentTarget)} aria-label={`Explain ${term}`}><Tex tex={term} /><span className="gas-equation-question" aria-hidden="true">?</span></button>)}</div><span className="gas-equation-hint">Click any symbol to learn what it means</span></div>
-            <span className="gas-fixed-summary"><IconLock size={17} />Fixed: {state.fixed.join(' + ')}<span className="gas-equation-instruction">Click a padlock to choose a different pair.</span></span>
+            <span className="gas-fixed-summary"><IconLock size={17} />Fixed: {state.fixed.join(' + ')}<span className="gas-equation-instruction">Use “Hold fixed” or “Change” to choose a pair.</span></span>
           </div>
           <div className="gas-apparatus">
             <div className="gas-left-controls">{variableCard('P')}{variableCard('V')}</div>

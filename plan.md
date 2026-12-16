@@ -198,3 +198,10 @@ The first version is complete when students can change a variable, identify what
 - The graph popup positions itself away from the active variable card and remains open while students manipulate the apparatus. Escape and Close still dismiss it; other explanation popups retain outside-click dismissal.
 - Ordinary readings use deliberate display precision and graphs use clean tick intervals. Calculations retain their original precision; exact entry and more precise readings remain available in the existing popup.
 - All 287 tests pass, the production build succeeds, and changed TypeScript files pass ESLint. Browser checks verify the five fixes, live graph changes with piston/heat/gas actions, no-scroll and no-overlap layout at 1366 × 768, the 0 K preview, and narrow-screen widths.
+
+## 12. Student feedback refinements
+
+- Labeled the moving piston handle and added a visible “Piston = movable lid” explanation button describing compression, expansion, clamps, and automatic movement.
+- Simplified the variable cards: labels occupy their own row, lock actions sit beside readings, and fixed status has a small padlock. Replaced the filled “Edit locks” buttons with a quieter “Change” action and updated the fixed-pair instruction.
+- Removed orange rings around particles at wall collisions, as requested in `feedback.md`. Particle motion, heat/cool waves, gas-transfer animation, controls, and existing explanations remain available.
+- Browser checks cover the new explanation, lock selection, keyboard piston movement, graph and exact-value controls, heating and gas transfer, 0 K, and viewport fit at 1366 × 768 plus 390px and 320px widths. All 290 tests pass; changed TypeScript files pass ESLint. Repository-wide lint still reports unrelated existing errors.
